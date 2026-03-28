@@ -2,7 +2,7 @@
 
 A personal portfolio website showcasing my Flutter mobile development projects, skills, experience, and background. Built with vanilla HTML, CSS, and JavaScript featuring a premium dark design with 3D isometric animations, smooth scroll effects powered by GSAP, and a fully responsive layout.
 
-🌐 **Live Site:** [ahmed-eltantawi.github.io/my-portfolio](https://ahmed-eltantawi.github.io/my-portfolio)
+🌐 **Live Site:** https://ahmedeltantawi.netlify.app/
 
 ---
 
