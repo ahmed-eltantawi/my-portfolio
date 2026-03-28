@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fervo Chat — Real-Time Messaging App</title>
+  <meta name="description" content="A real-time chat application built with Flutter and Firebase." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="header" id="header">
+  <div class="header__left">
+    <a href="#hero" class="logo"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHQABAQACAwEBAQAAAAAAAAAAAAEICQIGBwUEA//EAFkQAQABAwMCAwIJBwgECgYLAAABAgMEBQYRBzEIEiFBURMUIjJhcYGRoQkVQlKSscEjM2JygqKy0iSjwtEWOENFU2NzdIWUNERUZXWzGCdGVVaDhJOVpLT/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAdEQEBAQADAQEBAQAAAAAAAAAAAREhMUFREgJh/9oADAMBAAIRAxEAPwDDIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHZtk9P9671vTb2ttnUtViJimq5Zsz8FRM/rXJ4pp+2QdZGSm0vBv1J1OLdzXdR0fQrdU/KoquTkXaf7NHyf7z1TbHgp2jjURXuHder6jcjvTi26MeifviufxXPowXcqKaq6opopmqqe0RHMy2Ybe8M/RrR4omNoW825T/AMpm5Fy95vpmmavL+D0bRNnbU0OmmNI21o+nxT82cbCt2+PugyLw1U6JsXeuuU+fR9pa7n0R+lj4F2un74p4dz0Tw79ZtW8s2Ni59iir9LKuW7HH2V1RP4Nn9Fumn5tMU/REcOUwcI11aT4Q+sGbV/pGNounU+/Izuf8FNTtOneCbedzj84bw0LG9/wVq5d4++KWdfErH9U2DDnTfA/jREfnHqDdrn2xY06Kfxqrl2HTPBTsS1E/H90bgyp9nwfwVqI/uyyliDlNGO+H4POkln+e/P2T9NedFP8Ahph9fD8KXRSxE+fbmXk8+27qN/0/Zqh7jEqujx/G8NPRSx83Y9iv/tMq/X++t9PH6BdHbHzOn2i1f17U1/vmXpofqjoON0Y6TY/PwfTvbMc/rafbq/fD9dPSjplR83YG2Y/8Mtf5XdIJT9VddRt9M+ndv5mxtt0/Vpln/K/Va2Jsm3/N7P0Cj6tOtf5XY4F2pr4cbQ2lHrRtbRI//QWv8rnG1Nr/AP4b0f8A8lb/ANz7MwJtHxJ2htWe+2dF/wDI2/8Ac/lVsnZ1ffamhT/4fa/yuwC7V11mrp7sOv5+y9vT9em2f8r+N3pr07ufP2Ntur69Ntf5XbORP1UdKu9J+mNz5/T7bE/+GWv8r8t/ot0myIj4Tp3tmOP1dPt0/uh3/lT9VdeX5Hh96N3/AJ/T/SKf6lNVP7ph8rI8MPRK9/8AY2mj+pnZFP8AtvZPReV2o8DzvCT0ZyavNa0rU8P6LOo3Jj+/MvjZfgy6W3OfgdT3JY/q5Vuf322SiSarErUPBFtuuuZ0/fGrWaefSL+LbuTH2xNLrmp+CDU6YmdM6gYl2fZTkadVR+MVz+5mvwsUmjADUfBh1MsUzViaztrLn9X4e7RM/fbdV1PwsdacLzTRtmxmRT7cfPszz+1VEtlHLlwb/iNVGqdFOrOm1TGV0/1/09trFm7H30cunalo2r6ZXNGpaVnYVUd6cjHrtz/eiG4eYfnyMTGyKZt5Fi1domOJiuiKon7zinDTiNr24OkvTXXbdVOp7G0G9VVPPnpwqKK/2qYiXm+5PCT0h1WuqrDwdV0aur/2PNmYj6ouRXC5BrpGZO5/BFX567m2d8x5efk2dQxPX7a6J/2Xj++/DF1c2pbuX40KjW8Wjvd0q78NPH/ZzEV/dTKYPFh/TIs3se/XYyLVyzdony10V0zTVTPumJ7P5oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADsfT3ZG59/bgt6HtbS7ufl1fKrmn0t2aefn11T6U0/TP2cy+z0R6X6/1U3ha0PR6PgcajivOza6ebeNb57z76p9eKfbPujmY2UdKene2em+17WhbawYsW4iJyMiqIm9lXPbXcq9s/hHaOFk9o8c6K+EnaG17djU971W9zavTMVfATExh2p90UT63Prq9J/VhkdgYWJp2Jbw8DEsYmNap8tuzZtxRRRHuiI9I+x/amHJNBxmHNJBxhyXhOAWAgA4AASVnsgJwsQQSCz2RQAkASYJheTkEFAEmVOAceFiDhY7AnC8gAkwvICcpErJEASvAAcAAT2TgmTgDgmAAg4UB591U6PbA6kYddO5NDsfHJp4o1DGiLWTb/txHrH0Vcx9DBbxA+HPdfTCq9q2FNeu7aiefj1qji5jx7r1EfN/rR8n38TPDZRMP45Vizfs12L9ui7brpmmqiumJpqifSYmJ7ws/0abxk74v/D1GzK72+NmY1U6BeuTOdg26efiFU/pU/wDVTPs/Rnj2T6YxFmAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPpbY0TUtybhwNB0jHnIz8+/TYsW49tVU8evuiO8z7Ih81lx+Ts2BTm67qvUPOs828CPiWBNVPp8LVHNyuJ98U8U/wBuVgyh6F9M9J6XbBxNvYFNFzLmmLufl+XirIvzHyqvqjtEeyIh3yHNEt01RIlQAI7AcAAcAAHIAcgAcBAAAAAABwAAAAABPYCewAByAAAAAAAAABHYAAJ7AJwoD8epYWLqGDewczHt5GNft1Wr1q5T5qa6Ko4mJjtMTDWR4null7pZ1Jv6dj0XKtEzucnS7tXr/JzPrbmfbNE+n0x5Z9raFLxrxgdPre/OjepfAWPPqukUzqGDVEc1TNEc10R7flU8xx7/AC+5ZzwRrNAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG1Hw4bSo2V0Z27onwfkv/FacjK9OJm9d+XXz9Uzx9jXH0K23G7ur+2Nv125u2cnULdV+mPbao+XX/dpltdopppp8tPs4iIXwf1hUg5QUg4AAOQAAA4AAAAAA5OQAJ7AAAEdggAAAAA4COwAAAAAQAAAAAAAByAByAHKLHYDhwuU01UVU1esTExMe+HMnsDU9132tGzOr25du27c28fGzq6semfZar+XR/dqiPsdIZM/lENCjA6uabrduiYo1PTYiqePSq5aqmJ/u1UMZlvYAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMlPyem341LrFna3XTM29I02uqmfdcuzFEf3fO2AxDE78m5o82dl7o1yqOPjefbxqZ+i1R5v33GWXlWqpBHqqIAAE9g5BJkiQpAmVjsigAAJysdkgDlROQUABJleTgEFAI7EdgAIJTkFTkIBQAAAJIEgFEgBQAEmVnsnAHJErwAR2OQATlU4A5JIgkGJP5SHSpv7O2vrdNEz8V1C5jVT7ouUeb99tg82PeObR/zn4ftWvxPy9PybGVT9PFcUz+FctcLV8ABkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbIPArpdOneHjS8jj5eflZGTV9P8AKTRH4UQ93edeGvTJ0foPs7CmImr812rtX13I8/8AtPRIW9iwoIAAJJ8pZ7AIpyAkKAAAAcnIICgix2AAOAADkAkQCSBQQiVAAOQAnscgIqAsdiOyKAAAEgHKTIcgLPZOQFReAEJhSewOg9f9KjWOi+79Pmmapr0i/VTx+tTRNVP4xDVK3Ea7i0Zuj52Fd58l/Grt1ce6aZiWnzMs1Y2Xex644qtXKqJj6YnhfFfyARAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAByt0TcuU0R3qmIhxfT2njfHN1aTiR/y+dZt/tVxH8QbbNl4E6Xs/RtOmYmcTBs2ZmO0+WiI/g+xD+ePT8Hj2qf1aIj8H9ILeRQADk5AAAAAAAAAOTkQBeQAnsABPYAA5AATlY7AAAAAE9iQCexPYARQAAAAAOQBIleQjsBHYJ7AAAAAP53I9Jp98S1IdVcD819Tt0ad5vNGPq+VbieOOYi7Vw241e1qo8Rlj4t113na/8Ae16r9qfN/FZ0vjoACIPeJ8KHVq5gWM3Bx9Fz7V+3Tco+Bz4iZiqImPnxT73g7bt03r+MbB2/f/X0zHq++3DUzBrh1fw5daNMp817Y2Zfp9+LetXvwoqmfwdL1rYW+NFpmrVtn6/g0U967+n3aKfvmnhtzhKqaav0Yn604Gmuuiqiqaa6ZpqjvExxLi3Aaxtjbms26reraBpefRPenIxaLn+KHQtxeHro7rlVVeVsbTbFdXerDmrG/C3MR+BwNXgz33N4MenubRVVoet65pN2Z+TFVdF+3H2TEVf3nke8PBn1A02Ll3butaRrlqn5tuuasa9V9UVc0/fVBi4xkHbd7dNN/bLqr/4T7T1TTrVE8TfrszXY5+i7TzRP3upIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7l0OxozOsmz8aqmKqa9ZxeYmPSYi7TP8AB016N4ZLPw/X3ZlHu1Oir9mJn+CzsbUKe7k4xKoKR2SQFOEUAAAOQA5J7AAEgAT2ARQAAAJ7E9gORIXgAAACQOSOySsABPYAOAjsACApHYAOCOxyAAkgqQoAAAAAcpICS1heL7G+K+I3d1HPMV5Fq52/WsW5/i2ey1o+Ne18H4j9xz+vTjVf6iiP4LOh4uAgNs3RC/8AGOjuz736+i4k/wCqpamW1Lwz5FWV0D2XdqiImNJs0en9Gny/wXweiwqQSgcigOM0nlciOyYP5Xbdu7bqtXrdNyiqOKqaoiYmPph4V1c8LXTre1F3M0jFja2r1RMxfwLcRYrq/p2fSmf7PlmfbMvevrRZaNUvWHpNvLpbrEYW5cD/AEW7VMYufY+Vj5ER7qvZV/Rnifs9XQm3/d23tG3ToWVoev6dY1DTsmjy3LN2nmJ+mPbEx7Jj1hrm8TfQzVOlGufHcL4XN2vm3JjDy5jmqzV3+Buf0ojtPaqI9/MLm9K8ZARAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB6z4QLNF/xG7RprjmKb92v7abFyY/GHkz2LwY0+bxIbW+irIn/+vcX+exs1EhYQIgUAkAASFBJVOF5AOAAAASFAAAAAAOQIAAJ7AASigkLyigR2AASJU4BJF4QF5AAOEhQTkmVOAJAAAAOQAgAHGWt3x02/J4iNVn9fExqv9XEfwbI6mt/x2/8AGI1P/ueN/gWdUeEAIDaL4T/+Lzs//uMf4paum0Twn/8AF62f/wByj/FUs6HqcEkLPZBOBU5BZ7JErPY4A5ABJh8Xd+3NI3Tt7O0DXMK3l6dnWptXrVcenHvj3VRPrEx6xMRL7fLjMEucwaoeuPTvUemHUPP2xm+e7Yon4XByZp4jIx6pnyV/X3ifpiXR2xLx0dOaN4dK69x4OP59X27zkUTTTzVcx5/naPqiOK/7P0tdq0AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7F4MJ48SG1/ryP/APPceOvXfB1cpt+I/aU1TERVev0+s+2ce5wv89kbOIcuUheUFCOwAAACcgs9hFAAjsAABwABPY5OU5BUVIBY7AAAcgE9iewAByCKi8gAAAT2AnsJyoIpyAAAAAAnILyigHIcgAAJU1t+Oivz+IrV4/VxcaP9XE/xbJJaz/Gvd+E8R+5I/Upxqf8AUW5/is6HjACA2jeFSnyeHzZ//wAPpq/GWrltZ8PFmmx0Q2XbppimPzNi1cRHHrNqJn8VnVHflTlUAAADkATleQBFB/DLs2cnGu41+3TctXaJoroqjmKqZjiYn72p7rTtSdkdU9w7Zppmmzh5lXxfmOP5Gr5Vv+7VDbLUwN/KKbapwOouibls2Jot6pg1WbtUdqrlqr9/lrp+5Z0MXAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB6R4Yb/xfr/s27/7ypp/aiaf4vN3dOheVGH1m2dkVTERTrWLEzPsibtMfxWdjbFCpT3XlBY7CcgKAByIASCx2AAAAAQ5IkDkAFAAjscByAHIAcpyALHYjsR2AOBAUJ7AE9kleQEA5AVIhQAABJkBeUkiSJBSOxyAAAHJPZOAcapav/FtlTl+IreF2ePk5VFv0/o2aKf4NoFctUXX7K+OdbN5X/frGRT+zXNP8F8HRwEBtr6PWvgOlO07E/oaRi0/6qlqWt0+e5TRH6UxDcDtPCp07a+l6fTPMY2JatR6cc+WmIXwfUhUhUAOACeychMgESEAoAJMMbfyg23vzn0YsazRbmq7pGo27k1RHrFu5E26vs5qo+5klLoPiD0OncXRTdukxTM1XNMu3LcRHPy6I89P40wv89rGqYBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH1No5M4e69IzInibGdZuc+7y3KZ/g+W5W6pouU1x3pmJgG5GxPmtUVe+mJf0fJ2dm/nPaekahxEfGcGze9O3yqIl9aCzkIlUhQJAAJ7HACSpAAAAix2SQAiFAAAAASVSYAUAAAE4UnsCQskAEdkWSewCLwAkw48S58EdgSFjsE9gODgnsAgoCEqAR2OAASTg4AkIUH8cqvy2a6vdTMtQG7M2dS3Tq2o1TzOVnXr0z/Wrmf4ttO/M+NJ2VrepxPlnEwL97n+rRM/wag59Z5XxfABEfS2vjTmbm0vDjvfzLNv8AariP4twWPT8Hj0U+6mIan+hWDGpdZtnYc0eemvWcaqqn3xTciqfwhtjpXwIhSBAOBOAJIkmkiAXgCQAASYfwzbUZGLesVxE0XLc0zTPt5jh+hKicDT5u3T6tJ3Tq2l10TRViZt6xNMxxMeWuY7fY+W9K8UGl16R183fi10eSK9Qqv0x/RuRFcf4nmq3sAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG1nw76hTqnQ3ZmZTVNXOkY9uqZ/Wooiir8aZd+5eHeB3Vo1Lw66JamrmvBv5GLV9l2qqI/Zqh7iXsUAAAAI7AAAAcgAAHAAAAByAHBwAAAAAAABwAAAAAAAAAAAHAcEdgAAAAAADgAeZ+KHUp0roFvLJpniqrTbliJ+m5xR/tNWbYj4/8AWfzb0Hq0+m55a9U1GxY459Zpp5uT/ghruW9AAg9l8F2mfnLxFbcmaPPRifD5NX0eW1VET98w2ZMCPydGl1ZPVLXNW+DiqnC0r4LzcfNquXKePwoqZ7Qt6HLkI7CBPY4AAAAAADkDhJXknsDXH489OrwvEDl5E2/LRm4GPfpnn53ETRP40PA2Uf5RvF+D6oaDley9pXl7fq3Kv8zFxb2UAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZ1/k4dZjI6ebi0SZ+Xg6nTkRH9G7biP326mVjAf8nXuCnA6n6zoFy55adU06Llun9a5Zr5iP2a6/uZ7RPyFv0rnyR2SF5QAAAABDkF5EkgFA5AAAAAOQAI7JyoAScAAAByAE9kmQFE5WewAAAEdgOBJUASFAAAJAADkCewT2QFElwrmoGF35SbXqK9Q2ntq3VPmt272bdj65iij91bDx7D4xN1f8KuvWuXLd2a8XTZp06x68xEW/n8f25rePLSgCDOP8m/o82dlbn1uqjj43n28emffFqjzfvuMs6YeK+CzQI0Pw+aDNdHluaj8JnXJ9s+eufL/dil7VC/0VyEXlAOAABAXgSVnsACQCpKgMLvylWJTGTszOi3EVTTlWqq+PWf5uYj97Dhm/8AlJ7XO1dpX/1c69R99uJ/gwgWgAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7/wCHbck7T617W1mq55LVOfRYvTPb4O7/ACdXP0RFfP2NqlFXyPktNtNVVNUVUzMVRPMTHsltc6C7st736Tbd3JFzz3sjDpoyZ916j5Fz+9TK+DvVKpELwgAcgJyqAAALByAAAT2DlAOSZFAjsEdgAOU4A5IXg5AnsT2AE5OTlQQg4AIUACTlOAJkgJAUAAACewgByEQAcqAkycnBwCTLq3VTc+Ns3p9rm5sqqIo0/DuXKY/WuccUUx9M1TEfa7RVSxA/KF9Rfi2lad040+9TNzM4zdSiOJmLdNX8lRPu5qjze/5EeyV/mekYX5uTezMy9l5Nybl+/cquXK571VVTzM/fL+IID9239Myda13A0fDoqryM7Jt49qmmOZmquqKY/GX4Xu3gb2lG5eu2DnX7fmxdDsV59fMennj5NuP2qvN/ZWDYftjSsfQtt6douLz8BgYtvHt89+KKYpj9z6RwnKXkVSOxHYAADlOSZOAIIk5XkDkADlFSYBix+Uex/P0w2/k8/wA1rMUccd/NZuf7mB7Pv8otR5ujulV/q63b/wDk3WAi0AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABl5+T06lWsHU8/prql+KLebVOZpc1T/ysR/KW4+umIqj+rV72Ib9miannaLrGHq+l5NeNm4d6m/Yu0TxNFdM8xP3rBuM5HnXh/wCqGl9VOn+JrmLct2tRt0xa1LEir5Vi/Eevp38s96Z90++JeiJZgvIkKAcHBwCcLHYAAAAOAE4Xg4A4AAAA4AAA4AnsBwAHBPYCOwAAAEdk4WQEiCIXhIgFjsAAT2AADgBF4ABCJBZ7Di671C3rtzYe2MjcO5tQow8KzHpz613avZRRT3qqn3QQfw6q760Xp3snO3Rrl2KbOPRxatRVEV37k/Nt0R7ZmfujmfY1YdQN1apvbeWp7o1m55szUL83aqYmZpt0/o0U8/o0xxEfRDuPiG6w631c3X8dyYrw9FxKqqdNwPN6WqZ/Tr9k3J9OZ9naPp8wW/AAQGwL8n/sirb/AEsyd0ZdvyZe4b/wlHMesY9vmmj75mur6phhX0e2Vl9Qeo2kbVxfNTTl3onIuUxz8FZp9blf2UxPH0zDa1oum4mlaXjaZhWKLGLi2abNm1T6RRRTHERx9S9TR++DghUAAAnsHAJwcLwcAkQpwR2AA5AOAnsDGX8opP8A9TGmf/HLX/yrrAFnt+Ubu009JdEt8xzc1yiYj2+lm6wJW+AAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7j0j6jbj6Zbrta/t3I4q9KMnGrmfgsm3z8yuP3T3iWyHop1Y2v1T29GpaJk/BZdqIjLwLtURex6vpj20+6qPSfr5hqtfT2xr+s7Y1rH1nQNSyNOz8erzW79mriY+ifZMe+J9JWXyjcDy5xDD7or4xMG/btaV1Nw5xMj0pp1XDtzVaqj33LcczTP008x9EMp9q7r21unApztua7p+q48/p41+mvj6JiJ5ifrLPg+1EryJygonJEgocgAT2AOAAAOQAAAAAJAE5UAAAOCQAAAAJI7HJyAHKcgonJILwicpVXTTHmqqimPpngHMda1/fmytAifz3uzRNOqjvTkZtuir7pnl5vujxSdG9EtVTa3Hc1a9T2tYGNXc5/tTEU/iZR7ZMvz5OTZxbNd7JvW7VuiPNVXXVFMUx9csL9/8AjX1C9NzH2NtS1jUc8UZWqXPPVx7/AIKiYiJ/tSx06h9U9/b+u1Vbo3Lm5lmZ5jFpq+DsU/Vbp4p+2YmVGbfVnxW9P9pV5Gn6DXc3LqlumqmPinHxaiuO0VXZ9Jjn20ebhhF1Z6kbn6l7mu61uLOuXaYqq+K4sVfyWNRM+lFMRxHbjme88erpoaACADKPwXdBqt1alZ3/ALvwao0LEuRVp2Ndp4jNuxPz5ie9umf2p+iJ5sg9j8EnSKrZGzqt165jza17W7cTTbrp4qxsbnmmjj2VVelU/wBmPYyPpWmmmn2LMFoQocoAABHYACOwAAcgAAAkylGJX5Sa/wCXZm1Mb9fUbtz7rfH+0wdZn/lLL/GNsrG/Wry6/ui1H8WGDVWgCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP16Vqeo6TmU5mlahlYGTR829jXqrdcfVNMxL8gD17a3iT6w7foi3a3Xc1C1E8+TULVN/8AvT8r8Xpu3/Gtu7GiinW9p6Vn8fOqx71diZ+yfNDFQX9UZvab42tv1zxqGydUtdo/kMq3X9fzvKyn23q+Hr2h4Ws4F2m7i5lmm9ZrpqiYqpqjmJ9PoaemzjwdahRqPh22tXFyK6rFm5j1e+JouVU8fdEHcHr8KR2SEFAACeyQBMkKcAASAcicATJErwkgEOh9XuqW0emWhzqW49Qpou10z8Ww7XFV/IqiOeKafr/SnimOY5mGHW6/GL1Fytbv3du4mk6dpsVTFi1expu3PL7Jrq83HP0RHEdvXjmbn0bAkmWuT/6W/WT/AO8NJ/8A4+n/AHrPi46xz/69o/8A5CP95k+jY1Mpy1xXPFr1kr/5z0un6sCl+W94qetNztuPGt/1MC1/GDJ9GyghrHyfEv1sv0zTO9r1uJ/6PDx6Z+/yPk5PXjrBkRxc6gaz/YuU0fuiDINpsy413KafnVRH1zw1RZHVzqhkfzvUDcv9nUblP7pfHz967yz6vNnbs17Kn/rtRu1/vqMhw21Zmq6bh2/Plahi49Htqu3qaY/GXwM/qT0+wPXM3rt3H/r6jaj/AGmpm9fvXqvNevXLkz7a6pn97+ZwcNoOr+Ijo1ps1Re31p12qn2Y0V34++imXUtX8XnSDDmYxcvWNQmP+gwKqY/vzS11hs+DOTWfG3te3VVGkbN1jKj2VZN63Z5/Zmp0fW/Gxu69VXGj7Q0fEo/Q+M3rl6Y+vjysUw017brvim6y6rauWqdwY2n0V/8AseHRRMfVNUTMPO9xdRd+bhiada3hrebRPe3cza/J+zE8fg6sG0WqZqqmqqZmZ7zKAgAAAAD7ey9qbi3lrlrRdsaTk6nnXO1u1T6Ux+tVVPpTT9MzEM1+gHhQ0XbNePr+/wCqxrerU8V28KmOcXGq+nn+dqj6Y8v0T3WQeTeFbw15m9L+Nu3fGNdxNt0zFzHw6uaLuf7YmfbTa+nvV7OI9WfGFi42DiWcTEsWsfGsURbtWrdMU0UUxHERER6RER7HO3TTRRFNMRER6REekQ/pHZLfIacByAkyRJwAolSx2AAAIJ7ICnAAAAJKk9gYN/lJc2q5vDaen8/Js4V67x9NddMf7LEtkd+UI1OjM63Y2DRMz8R0q1RXz+tVXXV+6YY4reygCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAz6/J1axTl9JtV0iquZuafqlVURPspuUUzH4xUwFZcfk29Zptbl3XoNffJxbOVR6/qVVU1f46fuWDN+lXChzhAJ7AAikgHIABzCAEj8Wq6hhaXgXs/UMuzi4mPRNy9evVxRRRTHrMzM+kEmj9vLwnxGeIzbnTLHu6RpE2dZ3RXRMU4tFfNvFn2VXpjt7/JHrP0RPLx3xF+LG9l039tdL79dixPNvI1maeK6vZMWIntH9OfX3cd2Id+7dv3q7165Xdu3Kpqrrrqmaqpn1mZme8r0Pr713Vr+8tw5Gvbk1K9n5+RPNVdyfSmPZTTHammPZEej4oIAAAAAAAAAAAAAAALTTVXVFNNM1TPaIjkEHbNu9NuoG4aYr0XZmu5tur0i5bwq/J+1Mcfi9M2x4TusGsTFWZpmn6LamOfNnZlPP7NvzTz9fC5R4OMztn+CWxTVau7u3pdux+nj6ZjRT9kXK+f8EPcdgeHzpTs2q1ewNrY2bmW//WtR/wBJuc++Iq+TTP8AViFz6NfHTzpL1D37co/4M7XzsnHqn/0u5R8Fjx/+ZVxTP1RMyyc6X+C3Gs12c7qJuD41MetWnabzTRP0VXp4qmPqpj62YFqii3RFFummmmO0UxxEOfKaOvbL2VtfZmlRpm1tEw9KxYj5UWbfyq599VU/Kqn6ZmX34pcogTbewpUAITlQECAAUAABJkUA4BOQXk5AEiSpZcLlXloqqq9kTMg1j+MPVKdV8RG6LlHPkx7tvGjn+hbpifx5eROzdVtW/PvUzcurx83K1O/cp9efk+eePw4dZW9gAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPcfA5rE6V4hdJs/C/B0ajjX8SvmeIq5o88R99EPDnbejWsRoHVja2r1zNNGNqtiq5Meyia4ir8JlZ2NtFEucdn8rNXmo832v6x2QAACexwkgKkwAEy/Drmr6Xoel3tT1nUcXTsGxT5ruRkXYt26I+mZ9IYh9dvGBT5L+h9LbM1VetFes5Nv0j2c2bc9/61X7M91we/daus2zul2mVXNazab+pV0TVjabYqiq/dn2en6NPP6U8R9c+jAbrf1x3l1TzKrWoZE6folNXNnS8auYtxx2muf+Uq+mfSPZEPONY1PUdZ1K/qWrZ2RnZt+qa7t+/cmuuuffMz6vyLvwAGQB23pZ073R1J3Lb0PbGBVfucxORkV8xZxqJn59yr2R9HefZEg6kNkfTrwvdL9t7bs4OtaLY3HqUxFWTm5fPyq/bFFMTxTT7o9Z98y7Nb6A9HqPm7B0Wfdzamf3yuT6NWw2qY3RHpJYnm30925M8cfLwaK/3xL91npP0ytfzXT/bFH1aZZ/ymQanSImezbfY6f7Fx/wCY2doFv+rp1qP9l9LE25oGHVFWJommWKo7TbxaKZ/CDhWoazhZl/8AmcS/d/qW5n9z9+Ltfc2XV5cXbur36vdbwrlU/hDbzRi49v8Am8e1T9VEQ/rFFNPzaYp+qDhOGp3C6UdTs2KZxun+5q4q7TOmXaYn76XYtO8O3WjPn+R2FqFH/b3bVn/HXDaDwTScLw1xaT4SusudNMZGl6Xp0Ve3J1CiePr+D8zteleCnfd65Eanunb+JR7ZsxdvT9000/vZ5RBwbEYd6V4IMKnyzqvUDIux+lGNp1NH3TVXV+53TS/Bt0rxKqZzMzcWfHti7l0UR/coiWSIn6vi68i0Pw29F9IuU3LOycXJrp9uZfu5ET9dNdUx+Dv2h7M2lodVNejbX0TTaqfm1Y2DbtzH20w+/MEQbTXGmKf0e3uiOF4cuEEIODhQThZ7ABAAAAJKhwAigHAR2AAAOUlZ7AJwLwgKJCgR2dc6l6vGgdPdwa1NcUfEtNv34qn3025mHY47PFPGxrlOjeHnXqPPNN3UJtYdvj9Lz1xNUfsxUs7GtS5XVcuVV1TzVVMzM/S4ggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOdm5VZvUXaJ4roqiqmfpiXABt82HqlOubJ0TWqZifj2BZyPTtzVRFX8X2+XhHgj3xh7o6J6fpXw0fnHQf9CybUz8ryczNur6pp9OffTL3WmVvZXMnsE9kEJfxy8nGw8a5lZV+1Ys26fNXcuVRTTTEe2Zn0iGPvVfxYdPdpV3cLbvn3TqVHMcYtcUY1FX03eJ5/sxUSDIO/ftWbdVdyummmmOaqqpiIiPfMseusvis2Vs2L2m7amjc+s080zFi5/o1mr+lc7Vevsp5+uGIXVvrt1D6kV3LGq6tVg6VVM8adgzNqzxPsr9ea/7UzHuiHl7XE6V3Xqn1R3p1K1WrN3Rq929ZiuarOFbmaMax9FFHP4zzP0ulAygAAP06ZgZ2qahY0/TcO/mZmRXFFmxYtzXcuVT2immPWZZj+Hvwk02KsfcPVK3Rduelyzotuvmmn/t6o9Kp/oUzx75nssg8T8PnQDdHVPMt596m7pG2aK+Luo3Lfrd4n1ps0z86fZ5vmx9M+jYZ022Ntnp9tmxoG2NNt4eNRHNdfETcv1+2u5V3qqn3/ZHEcQ+9gYmPg4tnExLFqxjWaIt27VumKaaKY9IiIj0iI9z9EFvkVYhQRCewckdgJOAARZ7E9gTheE5OQUOTkAABJOTkAmDlQRQjsAEdjkE5VJlY7AkQvAAcHAAcIqcgpHYjsAAR2A4ThSASQmF4BIUASWHf5SHc0U6dtnaNu58q7drz71P0Ux5KOftqq+5mDXV5aZqq7R6zPuhrB8V+9Kd79bdbzse5NeDg1/EMX15jyW5mJmPomrzSs61XlICIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7b0p6g7i6bbtsbi25kRRdp+RfsXOZtZFv20Vx7Y9094n1Z99KPEv003pgUfH9Ysbb1OIj4XE1O7Funn+hcn5NUfbE/Q1ri6utrur9XumWlYVWZm7729TZp/Uz6LlVX1U0zMz9kPDepPjN2vptN3E2PouTreRHMU5WVzYsRPviPn1R9HFLBQNniPQuqXWbqF1Hrqt7j1278RmqaqcDG/ksen+zHzuPfVMy89BNAAAAB6l0V6Fb56o5FF7TMP83aN5uLmqZlM02uPbFEd7k/RHp75h+zwq3eltHUWi11OxKbtm55Y0+7k1/6HbuxM/wA9T7Yn04mfk++PbGy7At4tGFZjCi1GNFEfAxa48nl49PLx6cce5rJJqvOuiHRLZnSnTonScX47rFdPGRqmTTE3q/fTR/0dH9GPtmXqHDjTLlLNulFRRCDgAI7AR2AAAA4AlF4ADgAAAQg4UAAAJ7EdgQ4XgnsDjKwsdkBQACQjsCCgAAAACcEwsdgSIWOwAA/NqWbiadp2RqGdkWsbFx7dV29euVeWmiimOZqmfdEA8r8VvUW3066TZ+XZu0xquoxOHp9Ht+Eriea+PdTHM/XER7WsWqqqqqaqqpqqmeZmZ5mZeteKTqvc6p9RLmVh1106Dp0Tj6bbq9PNTz8q7Me+qY+yIh5It+AAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPW+inX/fXTG5bw8TL/OuhRVHn03Lqmqmmn2/BVd7c/V6fQ8kCXBss6T+JPpvvumzi16lGg6tc+T8S1GqKPNV7qLnzavvifoez266blHmpqiqme0x6tNjv/T/rJ1J2NNujb+6s6jFo7YmRV8NY490UV8xT/Z4XijavCwwb2f419x4tNFrdG0sDUI7VXsK9VYqn6fLV5on74ewbU8XXSXV6KKNSyNU0K9MesZmJNdET/Wt+b0+vgwZCcq6dtrqh073HRROibz0PLqr+bbjMopr/AGJmKvwdtt3LdyjzW7lFce+meYTKP6JMEycgo4R3cpkFAAAAEmQFEhQOQAASQWeyLPYBJleQAjsAByAAT2AAADkCAATkFCABJlxmqKaPNVVxHfmfTh451Y8RfTbYNq5Yr1anWtVp5inB02qLlUVR7K64+TRHPvnn6JJLTHrWqahg6XgXs/Usuxh4tima7169ciiiimO8zM+kMAvFj4iL3UO9c2ntG7extrWq/wCWvcTRXn1RPpMx3i3HeIn1nvPsh0Xrn113l1Vypx8+7Gm6HRX5rGmY1c+T6JuVek3KvpniPdEPKl4nQAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD7mgbw3ZoFUToe5tY036MXNuW4+6J4fDAes6F4jes2kelne2Xk0fq5dq3f/ABqpmfxd+0DxmdScKmKNU0nQdTiJ9avgq7Nc/bFUx+DGgX9U1mjo/jexJpop1bYWRb/Wqxc+K/uiqiP3u76N4xulWXNMZtjX9O57zew6a4p/YqmWvcNGznTvEn0WzZ/k97Y1r/t8e7a/xUw7NpvVvphqMROHv7bdyZ9k6japq+6Z5aoA4+K3B4m4dBy7UXcXWtOyKKvm1W8miqJ+6X0KcizV829bq+qrlpsfQwtb1nBnnC1fPxp/6nJro/dJwNwsVUrEtSWJ1G6g4k842+Ny2uf1dUvf5n18PrX1ZxJ5s9QdwTP/AFmXVc/xcmRG1eJOWsLE8SHWvG58m+8uvn/pMaxX++h9C34petdFPE7qtV/TVgWP4UmQbLeTlrbo8VvWen/n3Cq+vAt/7nKfFj1mn/nnT/8AyFBk+jZE48tbM+KrrRNfm/4RYsevPHxC1x9XZkv4b/E3pO/7ljbe7Yx9H3HXxTaqieMfNq91HPzav6MzPPsme0PzvVGSPK8OFMuUIKAAJycgocABynC8ACRBICpz9Kx2BwrnyvG+rPiK2D0413I0PV6tQy9VxqKK7mLiWOauK+JiPNVMU88Tz3/3PZa/mtWHic1SrV+ve8Mqa/PFGo149P0RaiLfH91ZxNGSupeN3QqIq/Nux9TvT7PjGXRb5+6KuHR9xeNXfWVNdOh7Z0PTLc/Nm/NzIrp+3mmPwYtho9F3z1v6pbytV2Na3fn/ABWuOKsbFqjHtTHummjjn7eXnU+s8yCboAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALTVVTVFVMzTVE8xMT6xKAMu/DJ4p7uBONtPqdl13sT0t4msV+tdr2RTfn9KO3y+8e3nvGauFk42biWsrEv2sjHvURXbuW6oqprpntMTHeJab3sfQLxA7u6V5NGD56tY27VVHwmnX7k/yUc+tVmr9Cfo7T7vavfY2aQTDpHSbqdtLqboUartnUIuzRxTkYt35N/Hq47V0fumOYn2S7tEplgswRBUQBwoAgqTADjw5QeUCFSFB+bU8m1h6fk5d6qKLVi1Vcrqq7UxETMz+DT/uPULmrbg1HVL1U1XMzLu5FdUzzzNdc1TP4tpXiH1qnQuiO79S83lrp0u9bomP166Zop/GqGqZfAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfY2fufXtoa7Y1vbmqZGnZ1mYmm5aq480c/NqjtVTPtieYlnL4f/FVt7d1NjQ98zjaBrk8UW8jmacXKmfdM/zdX0VTx7p9jAIWUblLdVNUeaniaZ9YmPWJc2t7oN4lt4dOfgdJ1aq7uDbtPFMY1+5Pw2PTHp/JVz2iI/Qn093DOzpZ1O2b1H0iM7aur2smumP5bFrnyX7M+6uifWPr7T7JM+GO6wqcrygAAR2AjsBPZFSQY7+P/Wa9N6FVYNquInVNSsY9Ue2aY81yeP8A9uGvBmf+Un1WIxNn6JTVHNdzIyq6efWPLFFNP+Kr7mGC0AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+/b+tatt/VbOq6JqOVp2dYq81u/j3Jorp+2PZ9HaX4AGZfRHxh8/AaP1QxfWZiinV8S36eyObtuO3t5qp/ZZc7b17Rtx6VZ1XQtTxdSwrsc0X8e5FdE/bDT27P0+39u7YWqxqO1dbydPucxNy3TVzau/RXRPyavtheL2NuAxM6P+MXQ9Sizp3UTT50jMnin84YsTcxq599VHrVb+zzR9MMo9A1nStf0uzqmi6li6jhXqfNbv41yK6Ko+iYSzB9EQgFSRwu3KLVuq5XVTTTREzVM+nEcesg19/lCdWjN61Yum0TPl07S7dFUeyKq6qqp/Dysb3eOvO7KN7dXdx7jsXqruLkZlVOLVM97NHyaJj6JiIn7XR1/rsAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB2TYm+937G1H49tTX83S7s8eem1Xzbuf1qJ5pq+2JdbAZidLPGdfouUYXUXQqK6JmI/OGmU8TTHvqtVT6+/mmfsZNbH6s9Ot541F3b+7tMyblUf8Ao9d6LV+Prt18VR9zVCLv0bctxb32nt/Eu5Os7j0rBt2uZrm/lUUzH2TPMsOvE54op3NpuVs/p9XesaZfiq1m6lVE0V5FHaaLcd6aZ9sz6zHpxDFOZmZ5mZmffKLsnSgDKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/9k=" alt="Fervo" style="width:28px;height:28px;border-radius:8px;object-fit:cover;flex-shrink:0;" /><span>FERVO.</span></a>
+    <nav class="header__nav">
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#auth">Auth</a>
+      <a href="#tech">Stack</a>
+      <a href="#install">Install</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<!-- ══ MENU OVERLAY ══ -->
+<div class="menu-overlay" id="menuOverlay">
+  <nav class="menu-overlay__nav">
+    <a href="#overview" class="menu-link">Overview</a>
+    <a href="#features" class="menu-link">Features</a>
+    <a href="#auth" class="menu-link">Auth</a>
+    <a href="#tech" class="menu-link">Stack</a>
+    <a href="#install" class="menu-link">Install</a>
+    <a href="#download" class="menu-link">Download</a>
+  </nav>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="hero">
+  <div class="hero__bg-purple" id="heroBg"></div>
+
+  <div class="hero__content">
+    <p class="hero__label" id="heroLabel"><span class="label-line"></span> Flutter · Firebase · Real-Time</p>
+
+    <h1 class="hero__heading" id="heroHeading">
+      <span class="hero__heading-intro">Introducing</span>
+      <span class="hero__heading-name">fervo.</span>
+      <span class="hero__heading-tagline">Chat, instantly.<br>Look great doing it.</span>
+    </h1>
+
+    <div class="hero__badges" id="heroBadges">
+      <span class="hero__badge">Flutter 3.10+</span>
+      <span class="hero__badge">Firebase</span>
+      <span class="hero__badge">Android · iOS</span>
+      <span class="hero__badge">MIT License</span>
+    </div>
+
+    <div class="hero__btns" id="heroBtns">
+      <a href="https://ahmedeltantawi.netlify.app/projects/fervo-chat/fervo_chat.apk" class="btn-download">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2v13M7 11l5 5 5-5"/><path d="M3 18h18"/></svg>
+        Download APK
+      </a>
+      <a href="https://github.com/ahmed-eltantawi/Fervo-chat-app" target="_blank" rel="noopener" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View Source
+      </a>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint" onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">
+      <div class="scroll-hint__icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+      <span>Explore fervo</span>
+    </div>
+  </div>
+
+  <!-- Hero Phone -->
+  <div class="hero__visual" id="heroVisual">
+    <div class="hero-phone-wrap" id="heroPhoneWrap">
+      <div class="hero-phone-glow"></div>
+
+      <!-- Side buttons -->
+      <div class="hp-vol1"></div>
+      <div class="hp-vol2"></div>
+      <div class="hp-power"></div>
+
+      <!-- Floating notification -->
+      <div class="hero-notif">
+        <div class="hero-notif__dot"></div>
+        <div>
+          <div class="hero-notif__text">Ahmed sent a message</div>
+          <div class="hero-notif__sub">Fervo Chat · now</div>
+        </div>
+      </div>
+
+      <!-- Typing badge -->
+      <div class="hero-typing">
+        <div class="typing-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="hero-typing__label">Ahmed is typing…</div>
+      </div>
+
+      <div class="hero-phone" id="heroPhone">
+        <div class="hero-phone__shell">
+
+          <!-- Status bar -->
+          <div class="hp-status">
+            <div class="hp-notch"></div>
+            <span class="hp-time">9:41</span>
+            <div class="hp-icons">
+              <svg width="13" height="9" viewBox="0 0 13 9" fill="none">
+                <rect x="0" y="5" width="2" height="4" rx=".5" fill="rgba(255,255,255,.9)"/>
+                <rect x="3" y="3" width="2" height="6" rx=".5" fill="rgba(255,255,255,.9)"/>
+                <rect x="6" y="1" width="2" height="8" rx=".5" fill="rgba(255,255,255,.9)"/>
+                <rect x="9" y="0" width="2" height="9" rx=".5" fill="rgba(255,255,255,.35)"/>
+              </svg>
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                <path d="M7 7.5a1 1 0 100-2 1 1 0 000 2z" fill="rgba(255,255,255,.9)"/>
+                <path d="M4.5 5.5C5.2 4.8 6 4.5 7 4.5s1.8.3 2.5 1" stroke="rgba(255,255,255,.9)" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M2 3C3.5 1.5 5.1.8 7 .8s3.5.7 5 2.2" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
+                <rect x=".5" y=".5" width="15" height="9" rx="2" stroke="rgba(255,255,255,.8)" stroke-width="1"/>
+                <rect x="1.5" y="1.5" width="11" height="7" rx="1.5" fill="rgba(255,255,255,.9)"/>
+                <path d="M17 3.5v3" stroke="rgba(255,255,255,.8)" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Chat top bar -->
+          <div class="hp-topbar">
+            <div class="hp-avatar">A</div>
+            <div>
+              <div class="hp-name">Ahmed</div>
+              <div class="hp-status-dot">● Online</div>
+            </div>
+            <div class="hp-topbar-icons">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.14a2 2 0 011.99-2.14h3a2 2 0 012 1.72c.1.7.27 1.38.52 2.04a2 2 0 01-.45 2.11L6.09 7a16 16 0 006.72 6.72l1.14-1.14a2 2 0 012.11-.45c.66.25 1.34.42 2.04.52a2 2 0 011.72 2.04z"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            </div>
+          </div>
+
+          <!-- Messages -->
+          <div class="hp-msgs" id="hpMsgs">
+            <div class="hp-msg hp-msg--recv" id="hm1">Hey! Did you check fervo? 🔥<div class="hp-msg__meta">10:30 · Read</div></div>
+            <div class="hp-msg hp-msg--sent" id="hm2">Yeah it looks 🔥 Dark mode is 🤩<div class="hp-msg__meta">10:31 ✓✓</div></div>
+            <div class="hp-msg hp-msg--recv" id="hm3">The animations are so smooth too<div class="hp-msg__meta">10:31 · Read</div></div>
+            <div class="hp-msg hp-msg--sent" id="hm4">Built with Flutter + Firebase 💙<div class="hp-msg__meta">10:32 ✓✓</div></div>
+            <div class="hp-msg hp-msg--recv" id="hm5">Open source? Starring it now ⭐<div class="hp-msg__meta">10:32 · Read</div></div>
+          </div>
+
+          <!-- Input -->
+          <div class="hp-input">
+            <div class="hp-input-bar"><span>Message…</span></div>
+            <div class="hp-send">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+          </div>
+
+          <!-- Home indicator -->
+          <div class="hp-home"><div class="hp-home__bar"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OVERVIEW ══ -->
+<section class="overview" id="overview">
+  <div class="overview__inner">
+
+    <!-- Phone with safe area -->
+    <div class="overview__phone-wrap">
+      <div class="overview__phone-glow"></div>
+      <div class="phone-shell">
+        <!-- Side buttons -->
+        <div class="phone-btn-vol"></div>
+        <div class="phone-btn-vol2"></div>
+        <div class="phone-btn-power"></div>
+
+        <div class="phone-shell__outer">
+          <!-- Status bar (safe area top) -->
+          <div class="phone-status-bar">
+            <div class="phone-notch"></div>
+            <span class="phone-status-time">9:41</span>
+            <div class="phone-status-icons">
+              <!-- Signal -->
+              <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+                <rect x="0" y="6" width="2" height="4" rx="0.5" fill="rgba(255,255,255,0.9)"/>
+                <rect x="3" y="4" width="2" height="6" rx="0.5" fill="rgba(255,255,255,0.9)"/>
+                <rect x="6" y="2" width="2" height="8" rx="0.5" fill="rgba(255,255,255,0.9)"/>
+                <rect x="9" y="0" width="2" height="10" rx="0.5" fill="rgba(255,255,255,0.4)"/>
+              </svg>
+              <!-- WiFi -->
+              <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+                <path d="M6.5 8.5a1 1 0 100-2 1 1 0 000 2z" fill="rgba(255,255,255,0.9)"/>
+                <path d="M4 6.5c.7-.7 1.5-1 2.5-1s1.8.3 2.5 1" stroke="rgba(255,255,255,0.9)" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M2 4.5C3.3 3.2 4.8 2.5 6.5 2.5s3.2.7 4.5 2" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <!-- Battery -->
+              <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+                <rect x="0.5" y="0.5" width="14" height="9" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
+                <rect x="1.5" y="1.5" width="10" height="7" rx="1.5" fill="rgba(255,255,255,0.9)"/>
+                <path d="M15.5 3.5v3" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Chat screen content -->
+          <div class="phone-screen">
+            <div class="chat-topbar">
+              <div class="chat-topbar__avatar">A</div>
+              <div class="chat-topbar__info">
+                <div class="chat-topbar__name">Ahmed</div>
+                <div class="chat-topbar__status">● Online</div>
+              </div>
+              <div class="chat-topbar__icons">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.14a2 2 0 011.99-2.14h3a2 2 0 012 1.72c.1.7.27 1.38.52 2.04a2 2 0 01-.45 2.11L6.09 7.01a16 16 0 006.72 6.72l1.14-1.14a2 2 0 012.11-.45c.66.25 1.34.42 2.04.52a2 2 0 011.72 2.04z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              </div>
+            </div>
+
+            <div class="chat-msgs">
+              <div class="msg msg--recv">
+                Hey! Did you see the new update? 🔥
+                <div class="msg__time">10:30</div>
+              </div>
+              <div class="msg msg--sent">
+                Yeah it looks amazing! Dark mode is 🤩
+                <div class="msg__time">10:31</div>
+              </div>
+              <div class="msg msg--recv">
+                The animations are so smooth too
+                <div class="msg__time">10:31</div>
+              </div>
+              <div class="msg msg--sent">
+                Built with Flutter + Firebase 💙
+                <div class="msg__time">10:32</div>
+              </div>
+              <div class="msg msg--recv">
+                Open source? I'll star it right now ⭐
+                <div class="msg__time">10:32</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Home indicator (safe area bottom) -->
+          <div class="phone-home-indicator">
+            <div class="phone-home-indicator__bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div class="overview__text">
+      <p class="section-label"><span class="label-line"></span> Overview</p>
+      <h2>A full-featured chat app, <span>built from scratch.</span></h2>
+      <p>Fervo Chat is a feature-rich, real-time messaging application built with Flutter and powered by Firebase. Register, sign in with multiple providers, verify with OTP, and chat in real-time — wrapped in a beautiful dark/light UI with Lottie animations and haptic feedback.</p>
+      <div class="overview__stats">
+        <div class="stat-item">
+          <div class="stat-item__num">3+</div>
+          <div class="stat-item__label">Auth Methods</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-item__num">15+</div>
+          <div class="stat-item__label">Packages</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-item__num">2</div>
+          <div class="stat-item__label">Themes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-item__num">MIT</div>
+          <div class="stat-item__label">License</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="features" id="features">
+  <div class="features__inner">
+    <div class="features__header">
+      <p class="section-label"><span class="label-line"></span> Features</p>
+      <h2 class="features__tagline">Everything a modern<br><span>chat app needs.</span></h2>
+      <p class="features__desc">From real-time messaging to Lottie animations and haptic feedback — fervo is thoughtfully built end to end.</p>
+    </div>
+    <div class="features__grid">
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Real-Time Messaging</h3>
+        <p>Powered by Cloud Firestore streams. Messages appear instantly with auto-scroll to latest, sorted by timestamp.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Multi-Method Auth</h3>
+        <p>Email/Password, Google Sign-In, and Facebook Login — all integrated with Firebase Auth and full session persistence.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✉️</div>
+        <h3>OTP Verification</h3>
+        <p>4-digit code sent to your email via Gmail SMTP. Auto-focus between fields with a full resend flow.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌗</div>
+        <h3>Dark &amp; Light Mode</h3>
+        <p>Full theme switching via CupertinoSwitch. Managed by Provider — every screen adapts perfectly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎬</div>
+        <h3>Lottie Animations</h3>
+        <p>Lightweight JSON animations for OTP screens, error states, and empty chat. Swapped dynamically by app state.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📳</div>
+        <h3>Haptic Feedback</h3>
+        <p>Vibration on errors and validation failures using <span class="inline-code">Vibration.hasVibrator()</span> platform check.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👤</div>
+        <h3>Profile Management</h3>
+        <p>View name, email, and profile photo. Update avatar with a URL stored directly in Firestore.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Connectivity Check</h3>
+        <p>Validates internet before every network call. Clear error messages shown when the user is offline.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗂️</div>
+        <h3>Drawer Navigation</h3>
+        <p>Side menu with Home, Account, Settings, and Logout using a clean named-route architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AUTH ══ -->
+<section class="auth" id="auth">
+  <div class="auth__inner">
+    <p class="section-label section-label--light"><span class="label-line label-line--light"></span> Authentication</p>
+    <h2 class="auth__title">Three ways to sign in.<br><span>All secure. All seamless.</span></h2>
+    <p class="auth__sub">Firebase Auth powers every login method with full session management and auto-login on return.</p>
+
+    <div class="auth__methods">
+      <div class="auth__method">
+        <div class="auth__method-icon">📧</div>
+        <h3>Email &amp; Password</h3>
+        <p>Classic registration with Firebase Auth. Includes 4-digit OTP email verification on sign-up and password reset flow.</p>
+      </div>
+      <div class="auth__method">
+        <div class="auth__method-icon">🔵</div>
+        <h3>Google Sign-In</h3>
+        <p>One-tap OAuth via <span style="font-family:'Courier New',monospace;color:rgba(255,255,255,.5);font-size:.8rem;">google_sign_in</span> with full Firebase credential exchange and session persistence.</p>
+      </div>
+      <div class="auth__method">
+        <div class="auth__method-icon">🟦</div>
+        <h3>Facebook Login</h3>
+        <p>Seamless login via <span style="font-family:'Courier New',monospace;color:rgba(255,255,255,.5);font-size:.8rem;">flutter_facebook_auth</span> with duplicate account error handling.</p>
+      </div>
+    </div>
+
+    <p class="auth__extras-title">Additional Auth Features</p>
+    <div class="auth__extras">
+      <div class="auth__extra">
+        <div class="auth__extra-check">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="auth__extra-info">
+          <div class="auth__extra-name">Auto Login</div>
+          <div class="auth__extra-desc">Session remembered, skips sign-in</div>
+        </div>
+      </div>
+      <div class="auth__extra">
+        <div class="auth__extra-check">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="auth__extra-info">
+          <div class="auth__extra-name">Reset Password</div>
+          <div class="auth__extra-desc">Email-based password recovery</div>
+        </div>
+      </div>
+      <div class="auth__extra">
+        <div class="auth__extra-check">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="auth__extra-info">
+          <div class="auth__extra-name">Secure Sign Out</div>
+          <div class="auth__extra-desc">Clean logout from drawer menu</div>
+        </div>
+      </div>
+      <div class="auth__extra">
+        <div class="auth__extra-check">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="auth__extra-info">
+          <div class="auth__extra-name">Email Validation</div>
+          <div class="auth__extra-desc">Real-time format checking on input</div>
+        </div>
+      </div>
+      <div class="auth__extra">
+        <div class="auth__extra-check">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="auth__extra-info">
+          <div class="auth__extra-name">OTP Resend</div>
+          <div class="auth__extra-desc">Resend verification code anytime</div>
+        </div>
+      </div>
+      <div class="auth__extra">
+        <div class="auth__extra-check">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="auth__extra-info">
+          <div class="auth__extra-name">Loading HUD</div>
+          <div class="auth__extra-desc">Modal progress overlay during auth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TECH ══ -->
+<section class="tech" id="tech">
+  <div class="tech__inner">
+    <p class="section-label section-label--light"><span class="label-line label-line--light"></span> Tech Stack</p>
+    <div class="tech__top">
+      <div>
+        <h2 class="tech__heading">Flutter + Firebase.<br><span>The real-time combo.</span></h2>
+        <p class="tech__desc">Built with Flutter 3.10+ and Dart 3.10+, powered by Cloud Firestore live streams and Firebase Auth. State managed via BLoC/Cubit for features and Provider for theming.</p>
+        <div class="tech__badges" style="margin-top:28px;">
+          <span class="tech__badge"><span class="tech__badge-dot" style="background:#54c5f8;"></span>Flutter 3.10+</span>
+          <span class="tech__badge"><span class="tech__badge-dot" style="background:#0175C2;"></span>Dart 3.10+</span>
+          <span class="tech__badge"><span class="tech__badge-dot" style="background:#FFCA28;"></span>Firebase</span>
+          <span class="tech__badge"><span class="tech__badge-dot" style="background:#A78BFA;"></span>BLoC / Cubit</span>
+          <span class="tech__badge"><span class="tech__badge-dot" style="background:#4ADE80;"></span>Provider</span>
+          <span class="tech__badge"><span class="tech__badge-dot" style="background:#FB923C;"></span>Lottie</span>
+          <span class="tech__badge"><span class="tech__badge-dot" style="background:#F472B6;"></span>Clean Architecture</span>
+        </div>
+      </div>
+      <div class="tech__deps">
+        <div class="dep-card"><div class="dep-card__name">firebase_auth</div><div class="dep-card__purpose">Email / Google / Facebook auth</div></div>
+        <div class="dep-card"><div class="dep-card__name">cloud_firestore</div><div class="dep-card__purpose">Real-time messages & users</div></div>
+        <div class="dep-card"><div class="dep-card__name">flutter_bloc</div><div class="dep-card__purpose">BLoC state management</div></div>
+        <div class="dep-card"><div class="dep-card__name">email_otp</div><div class="dep-card__purpose">OTP generation & verification</div></div>
+        <div class="dep-card"><div class="dep-card__name">google_sign_in</div><div class="dep-card__purpose">Google OAuth integration</div></div>
+        <div class="dep-card"><div class="dep-card__name">flutter_facebook_auth</div><div class="dep-card__purpose">Facebook Sign-In</div></div>
+        <div class="dep-card"><div class="dep-card__name">lottie</div><div class="dep-card__purpose">JSON-based animations</div></div>
+        <div class="dep-card"><div class="dep-card__name">vibration</div><div class="dep-card__purpose">Haptic feedback on errors</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INSTALL ══ -->
+<section class="install" id="install">
+  <div class="install__inner">
+    <div class="install__layout">
+      <div>
+        <p class="section-label"><span class="label-line"></span> Installation</p>
+        <h2 class="install__heading">Up and running <span>in 5 steps.</span></h2>
+        <p class="install__desc">Flutter SDK ^3.10.7 required. You'll also need a Firebase project and Google/Facebook developer accounts.</p>
+        <div class="install__steps">
+          <div class="install__step">
+            <div class="install__step-num">1</div>
+            <div>
+              <h4>Clone the repository</h4>
+              <p>Download fervo's source from GitHub.</p>
+            </div>
+          </div>
+          <div class="install__step">
+            <div class="install__step-num">2</div>
+            <div>
+              <h4>Install dependencies</h4>
+              <p>Run <code>flutter pub get</code> to fetch all 15+ packages.</p>
+            </div>
+          </div>
+          <div class="install__step">
+            <div class="install__step-num">3</div>
+            <div>
+              <h4>Configure Firebase</h4>
+              <p>Enable Auth (Email, Google, Facebook) &amp; Firestore. Place <code>google-services.json</code> and <code>GoogleService-Info.plist</code>.</p>
+            </div>
+          </div>
+          <div class="install__step">
+            <div class="install__step-num">4</div>
+            <div>
+              <h4>Generate splash &amp; icon</h4>
+              <p>Run <code>dart run flutter_native_splash:create</code> and <code>dart run flutter_launcher_icons</code>.</p>
+            </div>
+          </div>
+          <div class="install__step">
+            <div class="install__step-num">5</div>
+            <div>
+              <h4>Launch fervo</h4>
+              <p>Run <code>flutter run</code> on your device or emulator.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="install__code-area">
+        <div class="code-block">
+          <button class="code-copy-btn" onclick="copyCode(this,'git clone https://github.com/ahmed-eltantawi/Fervo-chat-app.git\ncd Fervo-chat-app')">Copy</button>
+          <div class="code-block__label">Clone</div>
+          <pre><span class="cmd">git</span> <span class="arg">clone</span> https://github.com/ahmed-eltantawi/Fervo-chat-app.git
+<span class="cmd">cd</span> <span class="arg">Fervo-chat-app</span></pre>
+        </div>
+        <div class="code-block">
+          <button class="code-copy-btn" onclick="copyCode(this,'flutter pub get')">Copy</button>
+          <div class="code-block__label">Dependencies</div>
+          <pre><span class="cmd">flutter</span> <span class="arg">pub get</span>
+<span class="cmt"># Fetching 15+ packages...</span></pre>
+        </div>
+        <div class="code-block">
+          <button class="code-copy-btn" onclick="copyCode(this,'dart run flutter_native_splash:create\ndart run flutter_launcher_icons')">Copy</button>
+          <div class="code-block__label">Assets</div>
+          <pre><span class="cmd">dart run</span> <span class="arg">flutter_native_splash:create</span>
+<span class="cmd">dart run</span> <span class="arg">flutter_launcher_icons</span></pre>
+        </div>
+        <div class="code-block">
+          <button class="code-copy-btn" onclick="copyCode(this,'flutter run')">Copy</button>
+          <div class="code-block__label">Run</div>
+          <pre><span class="cmd">flutter</span> <span class="arg">run</span>
+<span class="cmt"># Launching Fervo Chat ✓</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DOWNLOAD ══ -->
+<section class="download" id="download">
+  <div class="download__inner">
+    <p class="section-label" style="justify-content:center;"><span class="label-line"></span> Get The App</p>
+    <h2 class="download__heading">Ready to chat?<br><span>Download fervo.</span></h2>
+    <p class="download__desc">The Android APK is live and ready. No Play Store required — just download and install.</p>
+    <p class="download__platform">Requires <b>Android 5.0+</b> · Flutter SDK <b>^3.10.7</b></p>
+    <div class="download__btns">
+      <a href="https://ahmedeltantawi.netlify.app/projects/fervo-chat/fervo_chat.apk" class="btn-download">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2v13M7 11l5 5 5-5"/><path d="M3 18h18"/></svg>
+        Download APK
+      </a>
+      <a href="https://github.com/ahmed-eltantawi/Fervo-chat-app" target="_blank" rel="noopener" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.694.825.576C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        Star on GitHub
+      </a>
+    </div>
+    <p class="download__note">Built by <a href="https://github.com/ahmed-eltantawi" target="_blank">Ahmed Eltantawi</a> · Open source under the <a href="https://github.com/ahmed-eltantawi/Fervo-chat-app/blob/main/LICENSE" target="_blank">MIT License</a></p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <a href="#hero" class="footer__logo"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHQABAQACAwEBAQAAAAAAAAAAAAEICQIGBwUEA//EAFkQAQABAwMCAwIJBwgECgYLAAABAgMEBQYRBzEIEiFBURMUIjJhcYGRoQkVQlKSscEjM2JygqKy0iSjwtEWOENFU2NzdIWUNERUZXWzGCdGVVaDhJOVpLT/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAdEQEBAQADAQEBAQAAAAAAAAAAAREhMUFREgJh/9oADAMBAAIRAxEAPwDDIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/9k=" alt="Fervo" style="width:28px;height:28px;border-radius:8px;object-fit:cover;flex-shrink:0;" /><span>FERVO.</span></a>
+    <p class="footer__copy">Made with ❤️ using Flutter &amp; Firebase</p>
+    <div class="footer__links">
+      <a href="https://github.com/ahmed-eltantawi/Fervo-chat-app" target="_blank" rel="noopener">GitHub</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="https://ahmedeltantawi.netlify.app/projects/fervo-chat/fervo_chat.apk">Download</a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>
